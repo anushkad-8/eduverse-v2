@@ -1499,6 +1499,7 @@
 
 
 // src/App.js
+// src/App.js
 import React, { useState } from "react";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 import { CourseProvider } from "./context/CourseContext";
@@ -1518,10 +1519,8 @@ import CoursesPage from "./pages/CoursesPage.jsx";
 import QuizPage from "./pages/QuizPage.jsx";
 import LeaderboardPage from "./pages/LeaderBoardPage.jsx";
 import DiscussionForumPage from "./pages/DiscussionForumPage.jsx";
+import LearningPathway from "./pages/LearningPathway.jsx";
 
-/**
- * AppContent - Handles conditional rendering after login
- */
 const AppContent = ({ setCurrentPage, currentPage }) => {
   const { currentUser } = useAuth();
 
@@ -1547,21 +1546,22 @@ const AppContent = ({ setCurrentPage, currentPage }) => {
               {currentPage === "quiz" && <QuizPage />}
               {currentPage === "leaderboard" && <LeaderboardPage />}
               {currentPage === "forum" && <DiscussionForumPage />}
+              {currentPage === "pathway" && <LearningPathway />} {/* ✅ Learning Pathway Added */}
             </>
           ) : (
             /* Teacher Views */
-           <>
-  {currentPage === "dashboard" && (
-    <TeacherDashboard onNavigate={setCurrentPage} />
-  )}
-  {currentPage === "courses" && <CoursesPage />}
-  {currentPage === "quiz" && <QuizPage />}   {/* ✅ FIX: Added this line */}
-    {currentPage === "leaderboard" && <LeaderboardPage />}   {/* ✅ Add this line */}
-  {currentPage === "forum" && <DiscussionForumPage />}
-  {currentPage === "analytics" && (
-    <TeacherDashboard onNavigate={setCurrentPage} />
-  )}
-</>
+            <>
+              {currentPage === "dashboard" && (
+                <TeacherDashboard onNavigate={setCurrentPage} />
+              )}
+              {currentPage === "courses" && <CoursesPage />}
+              {currentPage === "quiz" && <QuizPage />}
+              {currentPage === "leaderboard" && <LeaderboardPage />}
+              {currentPage === "forum" && <DiscussionForumPage />}
+              {currentPage === "analytics" && (
+                <TeacherDashboard onNavigate={setCurrentPage} />
+              )}
+            </>
           )}
         </div>
       </div>
@@ -1571,20 +1571,18 @@ const AppContent = ({ setCurrentPage, currentPage }) => {
 
 /**
  * App - Root component
- * Wraps the entire app inside AuthProvider and CourseProvider
  */
 function App() {
   const [currentPage, setCurrentPage] = useState("dashboard");
 
   return (
-    // ✅ Correct Provider Hierarchy
     <AuthProvider>
       <CourseProvider>
-           <QuizProvider>
-        <AppContent
-          currentPage={currentPage}
-          setCurrentPage={setCurrentPage}
-        />
+        <QuizProvider>
+          <AppContent
+            currentPage={currentPage}
+            setCurrentPage={setCurrentPage}
+          />
         </QuizProvider>
       </CourseProvider>
     </AuthProvider>
